@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>index</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: #000;
+        color: #fff;
+        font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .gate { text-align: center; padding: 20px; }
+    .box {
+        border: 2px solid #666;
+        border-radius: 8px;
+        padding: 12px 24px;
+        margin: 10px 0;
+        display: inline-block;
+        min-width: 220px;
+    }
+    .box p { margin: 0; font-size: 16px; }
+    input {
+        display: block;
+        margin: 10px auto;
+        padding: 8px 12px;
+        width: 220px;
+        background: #111;
+        border: 1px solid #666;
+        border-radius: 4px;
+        color: #fff;
+        text-align: center;
+        font-size: 16px;
+    }
+    input:focus { outline: none; border-color: #FFCC66; }
+    button {
+        padding: 8px 20px;
+        background: #FFCC66;
+        border: none;
+        border-radius: 4px;
+        color: #A36D00;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover { background: #FFAA66; }
+    #links { margin-top: 12px; }
+    #links a {
+        display: inline-block;
+        margin: 4px 0;
+        padding: 8px 16px;
+        background: #FFCC66;
+        color: #A36D00;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 15px;
+    }
+    #links a:hover { background: #FFAA66; }
+</style>
+</head>
+<body>
+<div class="gate">
+    <input id="pw" type="text" placeholder="输入密码测试对应游戏" autocomplete="off">
+    <button id="confirm" type="button">確認</button>
+    <div id="links"></div>
+</div>
+<script>
+    // ===== 路径配置（可按需修改）=====
+    var LINKS = {
+        'oyasumi':{ text: '祝愿晚安（-おやすみ）', href: 'oyasumi/index.html' },
+        'nightfall_dawnwatch': { text: '黑夜将至，塔观黎明', href: 'nightfall_dawnwatch/index.html' }
+    };
+
+    var input = document.getElementById('pw');
+    var links = document.getElementById('links');
+
+    function check() {
+        var pw = input.value;
+        links.innerHTML = '';
+        if (LINKS[pw]) {
+            var a = document.createElement('a');
+            a.href = LINKS[pw].href;
+            a.textContent = LINKS[pw].text;
+            links.appendChild(a);
+        }
+    }
+
+    document.getElementById('confirm').addEventListener('click', check);
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') check();
+    });
+</script>
+</body>
+</html>
